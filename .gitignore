@@ -1,0 +1,103 @@
+# AI Note Organizer - Git Ignore
+
+# === SENSITIVE FILES - NEVER COMMIT ===
+.env
+*.key
+*.pem
+credentials.json
+secrets/
+
+# Internal Technical Documentation
+claude.md
+
+# === PYTHON ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv
+
+# === DOCKER ===
+*.log
+
+# === DATABASE ===
+*.db
+*.sqlite
+*.sqlite3
+vault_context.db
+
+# === LOGS ===
+logs/
+*.log
+*.log.*
+cron.log
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# === CONFIG (local overrides) ===
+config/local.yaml
+config/*.local.*
+
+# === TESTING ===
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# === OLD/BACKUP FILES ===
+README_OLD.md
+*.bak
+*.backup
+*.old
+
+# === TEMPORARY FILES ===
+tmp/
+temp/
+*.tmp
+
+# === DOCUMENTATION (generated, internal) ===
+FIXES_APPLIED.md
+REFACTOR_TODO.md
+DEPLOYMENT_PLAN.md
+REFACTOR_COMPLETE.md
+NEW_FEATURES.md
+QUICK_START.md
+DEPLOYMENT_SUMMARY.md
+CONTEXT_PROPAGATION.md
+QUICKSTART_NEW_FEATURES.md
+GIT_READY.md
+
+# Keep these documentation files in git:
+# !README.md
+# !LICENSE
+# !CONTRIBUTING.md
+REPO_STATUS.md

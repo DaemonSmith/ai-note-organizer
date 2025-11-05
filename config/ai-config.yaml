@@ -1,0 +1,226 @@
+# AI Note Organizer Configuration
+# This file controls how the AI processes and organizes notes
+
+llm:
+  # LLM model endpoint (llama.cpp server)
+  endpoint: "http://localhost:8080/v1"
+  model: "qwen2.5-coder-14b-instruct-q4-k-m"
+  temperature: 0.1          # Lower = more accurate/deterministic (was 0.3)
+  max_tokens: 4096          # Match server context capacity (4096)
+  timeout: 900              # 15min timeout for thorough analysis
+
+storage:
+  type: "s3"
+  endpoint: "http://100.89.242.64:9000"
+  bucket: "obsidian-vault"
+  # Credentials loaded from environment variables:
+  # MINIO_ACCESS_KEY and MINIO_SECRET_KEY
+
+vault_structure:
+  clients: "Clients"
+  personal: "Personal"
+  knowledge: "Knowledge"
+  inbox: "Inbox"
+  archive: "Archive"
+  system: "System"
+  daily: "Daily"
+
+naming_conventions:
+  # Format: {client}-{type}-{topic}.md
+  client_format: "{client}-{type}-{topic}.md"
+
+  # Valid file type prefixes
+  types:
+    - "Client"      # Client overview/main file
+    - "Project"     # Active project
+    - "Tech"        # Technical details
+    - "Creds"       # Credentials (NEVER process)
+    - "Money"       # Financial info
+    - "Conv"        # Conversation notes
+
+  # Date format for conversation files
+  date_format: "%Y-%m-%d"
+
+required_metadata:
+  # YAML frontmatter fields required in all notes
+  - type
+  - domain
+  - status
+  - tags
+  - created
+  - updated
+
+metadata_options:
+  type:
+    - client-overview
+    - project
+    - technical
+    - reference
+    - inbox
+    - conversation
+
+  domain:
+    - minecraft
+    - web-dev
+    - devops
+    - personal
+    - finance
+    - general
+
+  status:
+    - active
+    - waiting
+    - completed
+    - archived
+
+  priority:
+    - high
+    - medium
+    - low
+
+ticktick:
+  enabled: true
+  auto_create_projects: true
+
+  # Emoji to priority mapping
+  priority_mapping:
+    "⏫": 5  # High
+    "🔺": 5  # High
+    "🔼": 3  # Medium
+    "🔽": 1  # Low
+    "⏬": 1  # Low
+
+  # Action phrases that indicate tasks
+  task_indicators:
+    - "need to"
+    - "have to"
+    - "should"
+    - "must"
+    - "follow up"
+    - "check on"
+    - "respond to"
+    - "remember to"
+    - "don't forget"
+
+  # Date parsing keywords
+  date_keywords:
+    - "tomorrow"
+    - "today"
+    - "next week"
+    - "by friday"
+    - "by monday"
+
+inbox_processing:
+  # Automatically process inbox or require manual trigger
+  auto_process: false
+
+  # Confidence threshold for automatic routing (0.0-1.0)
+  confidence_threshold: 0.75
+
+  # Files below threshold go to manual review
+  manual_review_folder: "Inbox/Review"
+
+tagging:
+  auto_suggest: true
+  max_tags_per_file: 10
+  confidence_threshold: 0.75
+
+  # Technology keywords
+  tech_keywords:
+    - stripe
+    - django
+    - react
+    - docker
+    - kubernetes
+    - minecraft
+    - python
+    - javascript
+    - postgresql
+    - redis
+
+  # Domain keywords
+  domain_keywords:
+    payment: ["stripe", "paypal", "transaction", "invoice"]
+    server: ["deployment", "hosting", "docker", "kubernetes"]
+    gaming: ["minecraft", "plugin", "server", "mod"]
+
+linking:
+  # Create contextual internal links
+  enabled: true
+
+  # Link to related files in same client folder
+  link_client_files: true
+
+  # Cross-reference Knowledge base
+  link_knowledge_base: true
+
+  # Update overview files with project links
+  update_overviews: true
+
+duplicate_detection:
+  enabled: true
+
+  # Similarity threshold (0.0-1.0)
+  similarity_threshold: 0.8
+
+  # Check for duplicates in these folders
+  check_folders:
+    - "Clients"
+    - "Personal"
+    - "Knowledge"
+
+logging:
+  # Log file paths (relative to logs directory)
+  action_log: "{date}-actions.log"
+  reasoning_log: "{date}-reasoning.log"
+  summary_daily: "{date}-summary.md"
+  error_log: "errors.log"
+
+  # How long to keep logs (days)
+  retention_days: 90
+
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+safety:
+  # Dry run mode (preview actions without executing)
+  dry_run_default: true
+
+  # Require confirmation for file operations
+  require_confirmation: true
+
+  # Never process files matching these patterns
+  exclude_patterns:
+    - "**/Creds-*.md"
+    - "**/System/Logs/**"
+    - "**/System/Config/**"
+    - "**/.obsidian/**"
+
+  # Create backup before processing
+  create_backup: true
+  backup_prefix: "backup-"
+
+undo:
+  enabled: true
+
+  # Maximum undo history depth
+  max_depth: 100
+
+  # Action history file
+  history_file: "action-history.json"
+
+summary:
+  # Generate daily summaries
+  generate_daily: true
+
+  # Generate weekly summaries
+  generate_weekly: true
+
+  # Summary includes
+  include_metrics:
+    - files_processed
+    - files_moved
+    - tags_added
+    - links_created
+    - tasks_created
+    - duplicates_found

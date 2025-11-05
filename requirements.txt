@@ -1,0 +1,35 @@
+# S3/MinIO Client
+boto3==1.34.162
+botocore==1.34.162
+
+# Configuration
+pyyaml==6.0.1
+python-dotenv==1.0.1
+
+# HTTP Client for LLM API
+requests==2.32.3
+httpx==0.27.0
+
+# CLI
+click==8.1.7
+rich==13.7.1
+
+# Date/Time handling
+python-dateutil==2.9.0
+
+# JSON schema validation
+jsonschema==4.23.0
+
+# Logging
+colorlog==6.8.2
+
+# Markdown parsing
+python-frontmatter==1.1.0
+markdown==3.6
+
+# Formula parsing (for spreadsheet-like calculations)
+formulas==1.2.5
+
+# Fuzzy string matching
+python-Levenshtein==0.21.1
+fuzzywuzzy==0.18.0
